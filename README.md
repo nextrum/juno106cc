@@ -78,7 +78,7 @@ These are the MIDI CC numbers used by the converter, along with their correspond
 
 ## Juno-106 SysEx Reference
 
-The data below is reproduced from **[Edy Hinzen's "JUNO-106 CONNECTION"](http://www.hinzen.de/midi/juno-106/howto-02.html)**, an excelletn SysEx reference for this legendary synthesizer.
+The data below is reproduced from **[Edy Hinzen's "JUNO-106 CONNECTION"](http://www.hinzen.de/midi/juno-106/howto-02.html)**, an excellent SysEx reference for this legendary synthesizer.
 
 ### Individual Parameter Change Format
 
@@ -300,9 +300,7 @@ This section covers flashing the DualMocoLUFA firmware onto the 16U2 chip of you
 
 **Source repository:** [github.com/kuwatay/mocolufa](https://github.com/kuwatay/mocolufa)
 
----
-
-
+> **Note:** You may also do this with a MIDI DIN hat, but that is out of scope of this document.  It is actually a far easier setup, but requires both an extra piece of hardware, as well as taking up at least two more DINs on your MIDI interface/router, as well as needing to be powered, so is far less than ideal.  The method outlined below allows for a single USB cable to do all the work (power and MIDI i/o).
 
 ### Step 1 — Install the flashing tool
 
@@ -435,7 +433,7 @@ Jumper     →  USB Serial mode (Arduino IDE can upload sketches)
 >                             | USB PORT |
 >                              __________
 >
->                       O 0 0  <-- short the top-left two pins
+>                       O X X  <-- short the top-left two pins
 >                       O O O
 > ```
 
@@ -447,23 +445,28 @@ Jumper     →  USB Serial mode (Arduino IDE can upload sketches)
 
 The Arduino, the Juno-106, and your sequencer all plug into the router as independent devices. The router's routing and filter rules determine what each device sends and receives. The Arduino never handles traffic it isn't meant to see.
 
+> **Note: The Juno-106 has a MIDI "Function"** switch on the back, this ***needs*** to be set to position "III" (All) for SysEx i/o
+
 **Typical router configuration:**
 
 ```
-Juno-106 MIDI OUT  ──►  MIDI Router  ──SysEx only──►  Arduino IN
-Arduino OUT        ──►  MIDI Router  ──SysEx only──►  Juno-106 MIDI IN
-Arduino OUT        ──►  MIDI Router  ──CC only────►  Sequencer IN
-Sequencer OUT      ──►  MIDI Router  ──CC only────►  Arduino IN
+Juno-106 MIDI OUT  ──►  MIDI Router  ~SysEx only──►  Arduino IN
+Arduino OUT        ──►  MIDI Router  ~SysEx only──►  Juno-106 MIDI IN
+Arduino OUT        ──►  MIDI Router  ~CC only─────►  Sequencer IN
+Sequencer OUT      ──►  MIDI Router  ~CC only─────►  Arduino IN
+
+Juno-106 MIDI OUT  ──►  MIDI Router  (all other MIDI)──►  Cirklon IN
+Cirklon OUT        ──►  MIDI Router  (all other MIDI)──►  Juno-106 MIDI IN
 ```
 
-The Juno-106 and sequencer also communicate with each other through the router for notes, clock, and anything else — the Arduino is simply an additional device on the router that intercepts and injects SysEx/CC on the side.
+The Juno-106 and sequencer should be set up to communicate directly with each other through the router for notes, clock, and anything else as normal, the Arduino is simply an additional device on the router designed to intercept and inject SysEx/CC on the side.
 
 > **Filter carefully.** Without message-type filtering, the router may echo the Arduino's SysEx output back to the Arduino's input (or the sequencer's CC output back to itself). Most routers handle this with per-route message type filters or port isolation rules.
 
 The Arduino plugs into a USB host port on your router (e.g. MioXL USB host port) or into a computer running patchbay software. It appears as `kuwatay@nifty.com MocoLUFA`. No drivers needed.
 
 ```
-Router USB host port ──USB cable──► Arduino
+Router USB host port ────► Arduino
 ```
 
 ---
