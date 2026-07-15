@@ -2,7 +2,7 @@
 
 An extremely niche Arduino UNO R3 sketch that translates MIDI CC messages into Roland Juno-106 parameter SysEx, and translates incoming Juno-106 SysEx back into MIDI CC.
 
-Primarily designed as a kind of sidecar translator for sequencers and controllers that handle CC automation more easily than SysEx (like my beloved [Cirklon](https://www.sequentix.com/pages/cirklon2-sequencer)).  The Arduino never sits between any two devices, it simply taps into the message flow alongside them (how this is done depends greatly on your own hardware setup). A router capable of per-port message filtering and routing is required, such as an [iConnectivity MioXL]([https://www.iconnectivity.com/mioxl](https://www.iconnectivity.com/mioxl)) (what I use), [Conductive Labs MRCC]([https://conductivelabs.com/product/mrcc-midi-router-control-center/](https://conductivelabs.com/product/mrcc-midi-router-control-center/)), a computer running MIDI patchbay-style software, etc.
+Primarily designed as a kind of sidecar translator for sequencers and controllers that handle CC automation more easily than SysEx (like my beloved [Sequentix Cirklon](https://www.sequentix.com/pages/cirklon2-sequencer)).  The Arduino never sits between any two devices, it simply taps into the message flow alongside them (how this is done depends greatly on your own hardware setup). A router capable of per-port message filtering and routing is required, such as an [iConnectivity MioXL](https://www.iconnectivity.com/mioxl) (what I use), [Conductive Labs MRCC](https://conductivelabs.com/product/mrcc-midi-router-control-center/), a computer running MIDI patchbay-style software, etc.
 
 ---
 
@@ -538,7 +538,7 @@ gem install unimidi
 
 ### `juno106cc_spec.rb` — Black-box device test
 
-This is the primary end-user validation script. It tests the converter purely from the outside.  It starts with bank change tests to initialize the device, then exercises slider and switch CCs.
+This is the primary end-user validation script. It tests the converter purely from the outside.  It starts with bank change tests to initialize the device, then exercises slider and switch CCs.  I built this primarily for my own peace of mind, but you could just as easily YOLO that shit and test on your actual MIDI hardware (at your own risk)! :D
 
 **Default ports:** both `--input` and `--output` default to `kuwatay@nifty.com MocoLUFA`, which is the device name for a DualMocoLUFA-flashed UNO.
 
